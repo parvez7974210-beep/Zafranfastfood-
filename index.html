@@ -20,3 +20,4 @@ function savePage(){let p=document.getElementById('pin').value;if(!/^\d{4}$/.tes
 function apply(d){restaurant.textContent=d.name||'ZAFRAN FAST FOOD';tagline.textContent=d.tag||'';review.href=d.review;insta.href=d.insta;whatsapp.href='https://wa.me/91'+d.phone;}
 try{let d=JSON.parse(localStorage.getItem('zf_data'));if(d)apply(d)}catch(e){}
 </script></body></html>
+                        
