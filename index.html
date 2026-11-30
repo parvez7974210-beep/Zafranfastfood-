@@ -1,23 +1,292 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zafran Fast Food</title>
 <style>
-:root{--gold:#ffc928;--bg:#101010;--panel:#1b1b1b;--muted:#b8b8b8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29200a 0,#101010 42%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px}.wrap{width:min(100%,440px)}.card{background:var(--panel);border:1px solid #40320d;border-radius:26px;padding:28px 22px;box-shadow:0 18px 55px #0009;text-align:center}.logo{width:82px;height:82px;border-radius:50%;margin:0 auto 14px;background:var(--gold);color:#111;display:grid;place-items:center;font-weight:900;font-size:27px;border:4px solid #fff2}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}.name{font-size:30px;font-weight:900;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 24px}.links{display:grid;gap:12px}.link{display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:15px;background:#101010;border:1px solid #343434;color:white;text-decoration:none;text-align:left;font-weight:700;transition:.15s}.link:hover{border-color:var(--gold);transform:translateY(-1px)}.ico{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#111;display:grid;place-items:center;font-size:18px}.desc{display:block;font-size:11px;color:#aaa;font-weight:400;margin-top:3px}.footer{color:#777;font-size:11px;margin-top:22px}.admin{margin-top:18px;background:transparent;color:#aaa;border:1px solid #444;border-radius:20px;padding:8px 14px;font-size:12px}.admin:hover{color:var(--gold);border-color:var(--gold)}dialog{background:#1b1b1b;color:#fff;border:1px solid #6b5310;border-radius:18px;width:min(92%,390px);padding:22px}dialog::backdrop{background:#000b}input{width:100%;padding:12px;border-radius:10px;border:1px solid #555;background:#101010;color:#fff;margin:7px 0 12px}label{font-size:12px;color:#ccc}.btn{background:var(--gold);color:#111;border:0;padding:11px 16px;border-radius:10px;font-weight:bold;margin:4px;cursor:pointer}.cancel{background:#333;color:#fff}.hint{font-size:11px;color:#aaa;line-height:1.5}
-</style></head>
-<body><main class="wrap"><section class="card"><div class="logo" id="logo">ZF</div><div class="eyebrow">WELCOME TO</div><h1 class="name" id="restaurant">ZAFRAN FAST FOOD</h1><p class="sub" id="tagline">Good food. Good mood.</p><nav class="links">
+:root{--gold:#ffc928;--bg:#101010;--panel:#1b1b1b;--muted:#b8b8b8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#29200a 0,#101010 42%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px}
+.wrap{width:min(100%,480px)}
+.card{background:var(--panel);border:1px solid #40320d;border-radius:26px;padding:28px 22px;box-shadow:0 18px 55px #0009;text-align:center}
+.logo{width:82px;height:82px;border-radius:50%;margin:0 auto 14px;background:var(--gold);color:#111;display:grid;place-items:center;font-weight:900;font-size:27px;border:4px solid #fff2}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
+.name{font-size:30px;font-weight:900;margin:8px 0 5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+.links{display:grid;gap:12px}
+.link{display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:15px;background:#101010;border:1px solid #343434;color:white;text-decoration:none;text-align:left;font-weight:700;transition:.15s;cursor:pointer}
+.link:hover{border-color:var(--gold);transform:translateY(-1px)}
+.ico{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#111;display:grid;place-items:center;font-size:18px;flex:none}
+.desc{display:block;font-size:11px;color:#aaa;font-weight:400;margin-top:3px}
+.footer{color:#777;font-size:11px;margin-top:22px}
+.admin{margin-top:18px;background:transparent;color:#aaa;border:1px solid #444;border-radius:20px;padding:8px 14px;font-size:12px}
+.admin:hover{color:var(--gold);border-color:var(--gold)}
+dialog{background:#1b1b1b;color:#fff;border:1px solid #6b5310;border-radius:18px;width:min(94%,480px);padding:22px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#000b}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #555;background:#101010;color:#fff;margin:7px 0 12px}
+label{font-size:12px;color:#ccc}
+.btn{background:var(--gold);color:#111;border:0;padding:11px 16px;border-radius:10px;font-weight:bold;margin:4px;cursor:pointer}
+.cancel{background:#333;color:#fff}
+.hint{font-size:11px;color:#aaa;line-height:1.5}
+.status{font-size:12px;line-height:1.5;color:#ffc928;min-height:18px;margin:8px 0}
+.hidden{display:none!important}
+.menuItem{display:flex;gap:12px;text-align:left;background:#101010;border:1px solid #343434;border-radius:14px;padding:11px;margin:10px 0;align-items:center}
+.menuItem img{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#292929}
+.menuItem .info{flex:1;min-width:0}
+.menuItem h3{font-size:15px;margin:0 0 5px}
+.menuItem p{font-size:12px;color:#aaa;margin:0 0 6px;overflow-wrap:anywhere}
+.price{color:var(--gold);font-weight:bold}
+.actions{white-space:nowrap}
+.small{font-size:11px;padding:7px 9px}
+hr{border:0;border-top:1px solid #393939;margin:18px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card">
+<div class="logo" id="logo">ZF</div>
+<div class="eyebrow">WELCOME TO</div>
+<h1 class="name" id="restaurant">ZAFRAN FAST FOOD</h1>
+<p class="sub" id="tagline">Good food. Good mood.</p>
+<nav class="links">
 <a class="link" id="review" href="https://maps.app.goo.gl/N3WwgjvAX8eGKHux7" target="_blank" rel="noopener"><span class="ico">★</span><span>Google Review<span class="desc">Share your experience with us</span></span></a>
-<a class="link" id="menu" href="#" onclick="if(!this.href || this.getAttribute('href')==='#'){alert('Menu link abhi add nahi hai. Edit page me menu ka link paste karein.');return false}"><span class="ico">☰</span><span>Digital Menu<span class="desc">Explore our menu</span></span></a>
+<a class="link" id="menu" href="#menu" onclick="openCustomerMenu();return false"><span class="ico">☰</span><span>Digital Menu<span class="desc">Explore our menu</span></span></a>
 <a class="link" id="insta" href="https://www.instagram.com/zafran_bhopal" target="_blank" rel="noopener"><span class="ico">◎</span><span>Instagram<span class="desc">Follow us for updates</span></span></a>
 <a class="link" id="whatsapp" href="https://wa.me/917974210747" target="_blank" rel="noopener"><span class="ico">✆</span><span>WhatsApp<span class="desc">Order or contact us</span></span></a>
-</nav><button class="admin" onclick="openAdmin()">⚙ Edit page</button><div class="footer">© <span id="year"></span> Zafran Fast Food</div></section></main>
-<dialog id="dlg"><h2 style="margin-top:0">Edit your page</h2><p class="hint" id="pinHint">Create a 4-digit PIN for this browser. Your edits are saved on this device only.</p><label>4-digit PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter or create PIN"><label>Restaurant name</label><input id="editName" value="ZAFRAN FAST FOOD"><label>Tagline</label><input id="editTag" value="Good food. Good mood."><label>Google Review URL</label><input id="editReview" value="https://maps.app.goo.gl/N3WwgjvAX8eGKHux7"><label>Menu link (PDF / photo / website URL)</label><input id="editMenu" type="url" placeholder="Paste your menu link here"><label>Instagram URL</label><input id="editInsta" value="https://www.instagram.com/zafran_bhopal"><label>WhatsApp number (India)</label><input id="editPhone" value="7974210747"><div style="text-align:right"><button class="btn cancel" onclick="dlg.close()">Cancel</button><button class="btn" onclick="savePage()">Save changes</button></div><p class="hint">Important: this demo stores its PIN and edits only in this browser. To publish a shareable live link with secure editing across devices, it must be hosted and connected to a database.</p></dialog>
+</nav>
+<button class="admin" type="button" onclick="openAdmin()">⚙ Edit page</button>
+<div class="footer">© <span id="year"></span> Zafran Fast Food</div>
+</section>
+</main>
+
+<dialog id="dlg">
+<h2 style="margin-top:0">Admin access</h2>
+<p class="hint">Sign in with your Firebase admin email and password. Customers do not need to sign in.</p>
+<section id="loginBox">
+<label>Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin Gmail">
+<label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your admin password">
+<div style="text-align:right"><button class="btn cancel" type="button" onclick="dlg.close()">Close</button><button class="btn" id="loginBtn" type="button" onclick="loginAdmin()">Login</button></div>
+</section>
+<section id="editorBox" class="hidden">
+<p class="hint">Website details and menu items saved here will be visible to customers.</p>
+<label>Restaurant name</label><input id="editName" value="ZAFRAN FAST FOOD">
+<label>Tagline</label><input id="editTag" value="Good food. Good mood.">
+<label>Google Review URL</label><input id="editReview" type="url">
+<label>Instagram URL</label><input id="editInsta" type="url">
+<label>WhatsApp number (India, without +91)</label><input id="editPhone" inputmode="numeric">
+<button class="btn" type="button" onclick="savePage()">Save website details</button>
+<hr>
+<h3>Add / Edit Menu Item</h3>
+<input id="itemId" type="hidden">
+<label>Food name</label><input id="itemName" placeholder="Example: Chicken Sandwich">
+<label>Price (₹)</label><input id="itemPrice" type="number" min="0" step="1" placeholder="Example: 120">
+<label>Description (optional)</label><input id="itemDescription" placeholder="Short description">
+<label>Photo URL (optional)</label><input id="itemImage" type="url" placeholder="Paste an image link">
+<div><button class="btn" type="button" onclick="saveMenuItem()">Save menu item</button><button class="btn cancel" type="button" onclick="clearItemForm()">Clear</button></div>
+<div class="status" id="status"></div>
+<h3>Your menu items</h3>
+<div id="adminMenuList"><p class="hint">Loading menu...</p></div>
+<div style="text-align:right"><button class="btn cancel" type="button" onclick="logoutAdmin()">Logout</button></div>
+</section>
+<p class="hint">Keep your admin password private. Never share it with customers.</p>
+</dialog>
+
+<dialog id="menuDlg">
+<h2 id="customerMenuTitle" style="margin-top:0">Zafran Fast Food Menu</h2>
+<div id="customerMenuList"><p class="hint">Loading menu...</p></div>
+<div style="text-align:right"><button class="btn cancel" type="button" onclick="menuDlg.close()">Close</button></div>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const dlg=document.getElementById('dlg');document.getElementById('year').textContent=new Date().getFullYear();let first=!localStorage.getItem('zf_pin');
-function openAdmin(){first=!localStorage.getItem('zf_pin');document.getElementById('pinHint').textContent=first?'Create a 4-digit PIN for this browser. Your edits are saved on this device only.':'Enter your 4-digit PIN to edit this page.';document.getElementById('pin').value='';dlg.showModal()}
-function savePage(){let p=document.getElementById('pin').value;if(!/^\d{4}$/.test(p)){alert('Please enter a 4-digit PIN.');return}let old=localStorage.getItem('zf_pin');if(old&&p!==old){alert('Incorrect PIN.');return}if(!old)localStorage.setItem('zf_pin',p);let data={name:editName.value.trim(),tag:editTag.value.trim(),review:editReview.value.trim(),menu:editMenu.value.trim(),insta:editInsta.value.trim(),phone:editPhone.value.replace(/\D/g,'')};localStorage.setItem('zf_data',JSON.stringify(data));apply(data);dlg.close();alert('Saved on this device.');}
-function apply(d){restaurant.textContent=d.name||'ZAFRAN FAST FOOD';tagline.textContent=d.tag||'';review.href=d.review||'https://maps.app.goo.gl/N3WwgjvAX8eGKHux7';menu.href=d.menu||'#';insta.href=d.insta||'https://www.instagram.com/zafran_bhopal';whatsapp.href='https://wa.me/91'+(d.phone||'7974210747');}
-try{let d=JSON.parse(localStorage.getItem('zf_data'));if(d){apply(d);document.getElementById('editMenu').value=d.menu||''}}catch(e){}
-const originalOpenAdmin=openAdmin;openAdmin=function(){originalOpenAdmin();try{let d=JSON.parse(localStorage.getItem('zf_data'));document.getElementById('editMenu').value=d?.menu||''}catch(e){document.getElementById('editMenu').value=''}}
-</script></body></html>
+const firebaseConfig = {
+  apiKey: "AIzaSyBGcLfdymmFKFolzCwt1V6pCfSnDkvMllk",
+  authDomain: "zafranfastfood-f7c65.firebaseapp.com",
+  databaseURL: "https://zafranfastfood-f7c65-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "zafranfastfood-f7c65",
+  storageBucket: "zafranfastfood-f7c65.firebasestorage.app",
+  messagingSenderId: "932018767314",
+  appId: "1:932018767314:web:46fe90ee2bdec8bb23340b",
+  measurementId: "G-YB0PXMER5X"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+const ADMIN_UID = "BjdzagtCFeQSGx533aebvD1kxhn1";
+const dlg = document.getElementById("dlg");
+const menuDlg = document.getElementById("menuDlg");
+const defaults = {
+  name:"ZAFRAN FAST FOOD",
+  tag:"Good food. Good mood.",
+  review:"https://maps.app.goo.gl/N3WwgjvAX8eGKHux7",
+  insta:"https://www.instagram.com/zafran_bhopal",
+  phone:"7974210747"
+};
+let menuItems = {};
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function apply(d) {
+  const data = {...defaults, ...(d || {})};
+  document.getElementById("restaurant").textContent = data.name || defaults.name;
+  document.getElementById("tagline").textContent = data.tag || "";
+  document.getElementById("review").href = data.review || defaults.review;
+  document.getElementById("insta").href = data.insta || defaults.insta;
+  const phone = String(data.phone || defaults.phone).replace(/\D/g,"");
+  document.getElementById("whatsapp").href = "https://wa.me/91" + phone;
+  document.getElementById("customerMenuTitle").textContent = (data.name || defaults.name) + " Menu";
+}
+function setStatus(message, isError=false) {
+  const el = document.getElementById("status");
+  if (el) { el.textContent = message; el.style.color = isError ? "#ff8b8b" : "#ffc928"; }
+}
+function fillEditor(d) {
+  const data = {...defaults, ...(d || {})};
+  document.getElementById("editName").value = data.name;
+  document.getElementById("editTag").value = data.tag;
+  document.getElementById("editReview").value = data.review;
+  document.getElementById("editInsta").value = data.insta;
+  document.getElementById("editPhone").value = data.phone;
+}
+function openAdmin() {
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("editorBox").classList.add("hidden");
+  document.getElementById("adminPassword").value = "";
+  dlg.showModal();
+  if (auth.currentUser && auth.currentUser.uid === ADMIN_UID) showEditor();
+}
+async function loginAdmin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  if (!email || !password) { alert("Admin email aur password bharein."); return; }
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true; btn.textContent = "Logging in...";
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+    if (result.user.uid !== ADMIN_UID) {
+      await auth.signOut();
+      throw new Error("This account is not the authorized Zafran admin.");
+    }
+    await showEditor();
+  } catch (err) {
+    alert("Login nahi hua: " + (err.message || "Please check email and password."));
+  } finally { btn.disabled = false; btn.textContent = "Login"; }
+}
+async function showEditor() {
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("editorBox").classList.remove("hidden");
+  setStatus("Loading saved details...");
+  try {
+    const snap = await db.ref("siteData").once("value");
+    fillEditor(snap.val() || defaults);
+    const menuSnap = await db.ref("menuItems").once("value");
+    menuItems = menuSnap.val() || {};
+    renderAdminMenu();
+    setStatus("Admin login successful.");
+  } catch (err) { setStatus("Could not load: " + err.message, true); }
+}
+async function savePage() {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) { setStatus("Please login as admin.", true); return; }
+  const data = {
+    name:document.getElementById("editName").value.trim(),
+    tag:document.getElementById("editTag").value.trim(),
+    review:document.getElementById("editReview").value.trim(),
+    insta:document.getElementById("editInsta").value.trim(),
+    phone:document.getElementById("editPhone").value.replace(/\D/g,"")
+  };
+  try {
+    setStatus("Saving website details...");
+    await db.ref("siteData").update(data);
+    apply(data); setStatus("Website details saved online!");
+  } catch (err) { setStatus("Save failed: " + err.message, true); }
+}
+function clearItemForm() {
+  ["itemId","itemName","itemPrice","itemDescription","itemImage"].forEach(id => document.getElementById(id).value = "");
+}
+async function saveMenuItem() {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) { setStatus("Please login as admin.", true); return; }
+  const name = document.getElementById("itemName").value.trim();
+  const price = Number(document.getElementById("itemPrice").value);
+  if (!name || document.getElementById("itemPrice").value === "" || !Number.isFinite(price) || price < 0) {
+    setStatus("Food name aur valid price zaroor bharein.", true); return;
+  }
+  const id = document.getElementById("itemId").value || db.ref("menuItems").push().key;
+  const item = {
+    name, price,
+    description: document.getElementById("itemDescription").value.trim(),
+    image: document.getElementById("itemImage").value.trim()
+  };
+  try {
+    setStatus("Saving menu item...");
+    await db.ref("menuItems/" + id).set(item);
+    menuItems[id] = item;
+    clearItemForm(); renderAdminMenu(); renderCustomerMenu();
+    setStatus("Menu item saved online! Customers can see it now.");
+  } catch (err) { setStatus("Menu save failed: " + err.message, true); }
+}
+function editMenuItem(id) {
+  const item = menuItems[id]; if (!item) return;
+  document.getElementById("itemId").value = id;
+  document.getElementById("itemName").value = item.name || "";
+  document.getElementById("itemPrice").value = item.price ?? "";
+  document.getElementById("itemDescription").value = item.description || "";
+  document.getElementById("itemImage").value = item.image || "";
+  document.getElementById("itemName").focus();
+}
+async function deleteMenuItem(id) {
+  if (!confirm("Is menu item ko delete karna hai?")) return;
+  try {
+    await db.ref("menuItems/" + id).remove();
+    delete menuItems[id]; renderAdminMenu(); renderCustomerMenu();
+    setStatus("Menu item deleted.");
+  } catch (err) { setStatus("Delete failed: " + err.message, true); }
+}
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function itemMarkup(item, id, admin=false) {
+  const image = item.image && /^https?:\/\//i.test(item.image)
+    ? `<img src="${safeText(item.image)}" alt="${safeText(item.name)}" onerror="this.style.display='none'">`
+    : `<div class="ico">🍔</div>`;
+  return `<article class="menuItem">${image}<div class="info"><h3>${safeText(item.name)}</h3>${item.description ? `<p>${safeText(item.description)}</p>` : ""}<div class="price">₹${safeText(item.price)}</div></div>${admin ? `<div class="actions"><button class="btn small" onclick="editMenuItem('${id}')">Edit</button><button class="btn cancel small" onclick="deleteMenuItem('${id}')">Delete</button></div>` : ""}</article>`;
+}
+function renderAdminMenu() {
+  const el = document.getElementById("adminMenuList");
+  const entries = Object.entries(menuItems || {});
+  el.innerHTML = entries.length ? entries.map(([id,item]) => itemMarkup(item,id,true)).join("") : '<p class="hint">Abhi menu item nahi hai. Upar se pehla item add karein.</p>';
+}
+function renderCustomerMenu() {
+  const el = document.getElementById("customerMenuList");
+  const entries = Object.entries(menuItems || {});
+  el.innerHTML = entries.length ? entries.map(([id,item]) => itemMarkup(item,id,false)).join("") : '<p class="hint">Menu abhi update ho raha hai. Kripya baad mein dekhein.</p>';
+}
+async function openCustomerMenu() {
+  menuDlg.showModal();
+  document.getElementById("customerMenuList").innerHTML = '<p class="hint">Loading menu...</p>';
+  try {
+    const snap = await db.ref("menuItems").once("value");
+    menuItems = snap.val() || {};
+    renderCustomerMenu();
+  } catch (err) {
+    document.getElementById("customerMenuList").innerHTML = '<p class="hint">Menu load nahi hua. Please thodi der baad try karein.</p>';
+  }
+}
+async function logoutAdmin() {
+  await auth.signOut();
+  document.getElementById("editorBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("adminPassword").value = "";
+  setStatus("Logged out.");
+}
+db.ref("siteData").on("value", snapshot => apply(snapshot.val() || defaults), error => console.error("Website data read error:", error));
+db.ref("menuItems").on("value", snapshot => {
+  menuItems = snapshot.val() || {};
+  renderCustomerMenu();
+  if (auth.currentUser && auth.currentUser.uid === ADMIN_UID) renderAdminMenu();
+}, error => console.error("Menu read error:", error));
+auth.onAuthStateChanged(user => { if (user && user.uid !== ADMIN_UID) auth.signOut(); });
+</script>
+</body>
+  </html>
