@@ -21,7 +21,7 @@ body{margin:0;background:radial-gradient(circle at top,#29200a,#101010 55%);colo
 .desc{display:block;font-size:11px;color:#aaa;font-weight:400;margin-top:3px}
 .footer{color:#777;font-size:11px;margin-top:22px}
 .admin{margin-top:18px;background:transparent;color:#aaa;border:1px solid #444;border-radius:20px;padding:8px 14px;font-size:12px}
-dialog{background:#1b1b1b;color:#fff;border:1px solid #6b5310;border-radius:18px;width:min(94%,520px);padding:22px;max-height:90vh;overflow:auto}
+dialog{background:#1b1b1b;color:#fff;border:1px solid #6b5310;border-radius:18px;width:min(94%,650px);padding:22px;max-height:90vh;overflow:auto}
 dialog::backdrop{background:#000b}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #555;background:#101010;color:#fff;margin:7px 0 12px}
 label{font-size:12px;color:#ccc}
@@ -31,9 +31,9 @@ label{font-size:12px;color:#ccc}
 .status{font-size:12px;line-height:1.5;color:var(--gold);min-height:18px;margin:8px 0}
 .hidden{display:none!important}
 hr{border:0;border-top:1px solid #393939;margin:18px 0}
-.adminItem{display:flex;gap:10px;align-items:center;text-align:left;background:#101010;border:1px solid #343434;border-radius:12px;padding:10px;margin:9px 0}
-.adminItem img{width:60px;height:60px;object-fit:cover;border-radius:8px}
-.adminInfo{flex:1;min-width:0}
+.adminItem{display:flex;gap:9px;align-items:center;text-align:left;background:#101010;border:1px solid #343434;border-radius:12px;padding:10px;margin:9px 0;flex-wrap:wrap}
+.adminItem img{width:58px;height:58px;object-fit:cover;border-radius:8px}
+.adminInfo{flex:1;min-width:100px}
 .adminInfo b{font-size:13px}
 .adminInfo small{display:block;color:#aaa;margin-top:4px}
 .small{font-size:11px;padding:7px 9px}
@@ -48,7 +48,14 @@ hr{border:0;border-top:1px solid #393939;margin:18px 0}
 .foodPrice{font-size:17px;color:var(--gold);font-weight:bold}
 .availability{font-size:10px;font-weight:bold;margin-top:8px;display:inline-block;padding:5px 8px;border-radius:20px;background:#183b20;color:#8cf59c}
 .sold{background:#482020;color:#ff9999}
+.foodType{font-size:10px;margin:0 0 8px;color:#ddd}
 .menuEmpty{text-align:center;color:#aaa;padding:25px 5px;font-size:13px}
+.menuSearch{margin:8px 0 12px}
+.filterTitle{font-size:11px;color:#aaa;text-align:left;margin:8px 0}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:3px 0 10px;scrollbar-width:thin}
+.filterBtn{white-space:nowrap;border:1px solid #555;background:#101010;color:#ddd;border-radius:20px;padding:8px 12px;font-size:11px;cursor:pointer}
+.filterBtn.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:bold}
+.menuCount{font-size:11px;color:#aaa;text-align:left;margin:8px 0}
 @media(max-width:340px){.customerGrid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -74,16 +81,13 @@ hr{border:0;border-top:1px solid #393939;margin:18px 0}
 <h2 style="margin-top:0">Admin access</h2>
 <p class="hint">Sign in with your Firebase admin email and password.</p>
 <section id="loginBox">
-<label>Admin email</label>
-<input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin Gmail">
-<label>Password</label>
-<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your admin password">
+<label>Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin Gmail">
+<label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your admin password">
 <div style="text-align:right">
 <button class="btn cancel" type="button" onclick="dlg.close()">Close</button>
 <button class="btn" id="loginBtn" type="button" onclick="loginAdmin()">Login</button>
 </div>
 </section>
-
 <section id="editorBox" class="hidden">
 <p class="hint">Changes are saved online for all customers.</p>
 <label>Restaurant name</label><input id="editName">
@@ -92,31 +96,20 @@ hr{border:0;border-top:1px solid #393939;margin:18px 0}
 <label>Instagram URL</label><input id="editInsta" type="url">
 <label>WhatsApp number (without +91)</label><input id="editPhone" inputmode="numeric">
 <button class="btn" type="button" onclick="savePage()">Save website details</button>
-<hr>
-<h3>Add / Edit Menu Item</h3>
+<hr><h3>Add / Edit Menu Item</h3>
 <input id="itemId" type="hidden">
-<label>Category</label>
-<input id="itemCategory" placeholder="Burger, Sandwich, Chinese, Drinks...">
-<label>Food name</label>
-<input id="itemName" placeholder="Example: Chicken Sandwich">
-<label>Price (₹)</label>
-<input id="itemPrice" type="number" min="0" step="1" placeholder="120">
-<label>Description</label>
-<input id="itemDescription" placeholder="Short food description">
-<label>Photo URL</label>
-<input id="itemImage" type="url" placeholder="Paste direct image link">
+<label>Category</label><input id="itemCategory" placeholder="Burger, Sandwich, Chinese, Drinks...">
+<label>Food name</label><input id="itemName" placeholder="Example: Chicken Sandwich">
+<label>Price (₹)</label><input id="itemPrice" type="number" min="0" step="1" placeholder="120">
+<label>Description</label><input id="itemDescription" placeholder="Short food description">
+<label>Photo URL</label><input id="itemImage" type="url" placeholder="Paste direct image link">
+<label>Food type</label>
+<select id="itemType"><option value="na">Not specified</option><option value="veg">🟢 Veg</option><option value="nonveg">🔴 Non-Veg</option></select>
 <label>Availability</label>
-<select id="itemAvailable">
-<option value="true">Available</option>
-<option value="false">Sold Out</option>
-</select>
-<div>
-<button class="btn" type="button" onclick="saveMenuItem()">Save menu item</button>
-<button class="btn cancel" type="button" onclick="clearItemForm()">Clear</button>
-</div>
+<select id="itemAvailable"><option value="true">Available</option><option value="false">Sold Out</option></select>
+<div><button class="btn" type="button" onclick="saveMenuItem()">Save menu item</button><button class="btn cancel" type="button" onclick="clearItemForm()">Clear</button></div>
 <div class="status" id="status"></div>
-<h3>Your menu items</h3>
-<div id="adminMenuList"><p class="hint">Loading menu...</p></div>
+<h3>Your menu items</h3><div id="adminMenuList"><p class="hint">Loading menu...</p></div>
 <div style="text-align:right"><button class="btn cancel" type="button" onclick="logoutAdmin()">Logout</button></div>
 </section>
 <p class="hint">Keep your admin password private.</p>
@@ -124,6 +117,15 @@ hr{border:0;border-top:1px solid #393939;margin:18px 0}
 
 <dialog id="menuDlg">
 <h2 id="customerMenuTitle" style="margin-top:0">Zafran Fast Food Menu</h2>
+<input class="menuSearch" id="menuSearch" type="search" placeholder="Search Favourite Dish..." oninput="renderCustomerMenu()">
+<div class="filterTitle">Categories</div><div class="filters" id="categoryFilters"></div>
+<div class="filterTitle">Food preference</div>
+<div class="filters" id="typeFilters">
+<button class="filterBtn active" data-type="all" onclick="setTypeFilter('all')">All</button>
+<button class="filterBtn" data-type="veg" onclick="setTypeFilter('veg')">🟢 Veg</button>
+<button class="filterBtn" data-type="nonveg" onclick="setTypeFilter('nonveg')">🔴 Non-Veg</button>
+</div>
+<div class="menuCount" id="menuCount"></div>
 <div id="customerMenuList"><p class="hint">Loading menu...</p></div>
 <div style="text-align:right"><button class="btn cancel" type="button" onclick="menuDlg.close()">Close</button></div>
 </dialog>
@@ -142,21 +144,12 @@ messagingSenderId:"932018767314",
 appId:"1:932018767314:web:46fe90ee2bdec8bb23340b",
 measurementId:"G-YB0PXMER5X"
 };
-
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.database();
+const auth=firebase.auth(),db=firebase.database();
 const ADMIN_UID="BjdzagtCFeQSGx533aebvD1kxhn1";
-const dlg=document.getElementById("dlg");
-const menuDlg=document.getElementById("menuDlg");
-const defaults={
-name:"ZAFRAN FAST FOOD",
-tag:"Good food. Good mood.",
-review:"https://maps.app.goo.gl/N3WwgjvAX8eGKHux7",
-insta:"https://www.instagram.com/zafran_bhopal",
-phone:"7974210747"
-};
-let menuItems={};
+const dlg=document.getElementById("dlg"),menuDlg=document.getElementById("menuDlg");
+const defaults={name:"ZAFRAN FAST FOOD",tag:"Good food. Good mood.",review:"https://maps.app.goo.gl/N3WwgjvAX8eGKHux7",insta:"https://www.instagram.com/zafran_bhopal",phone:"7974210747"};
+let menuItems={},activeCategory="All Items",activeType="all";
 document.getElementById("year").textContent=new Date().getFullYear();
 
 function apply(d){
@@ -169,222 +162,109 @@ const phone=String(data.phone||defaults.phone).replace(/\D/g,"");
 document.getElementById("whatsapp").href="https://wa.me/91"+phone;
 document.getElementById("customerMenuTitle").textContent=(data.name||defaults.name)+" Menu";
 }
-
-function setStatus(message,error=false){
-const el=document.getElementById("status");
-el.textContent=message;
-el.style.color=error?"#ff8b8b":"#ffc928";
-}
-
+function setStatus(message,error=false){const el=document.getElementById("status");el.textContent=message;el.style.color=error?"#ff8b8b":"#ffc928";}
 function fillEditor(d){
 const data={...defaults,...(d||{})};
-document.getElementById("editName").value=data.name;
-document.getElementById("editTag").value=data.tag;
-document.getElementById("editReview").value=data.review;
-document.getElementById("editInsta").value=data.insta;
-document.getElementById("editPhone").value=data.phone;
+["name","tag","review","insta","phone"].forEach(k=>document.getElementById("edit"+k[0].toUpperCase()+k.slice(1)).value=data[k]);
 }
-
 function openAdmin(){
-document.getElementById("loginBox").classList.remove("hidden");
-document.getElementById("editorBox").classList.add("hidden");
-document.getElementById("adminPassword").value="";
-dlg.showModal();
+document.getElementById("loginBox").classList.remove("hidden");document.getElementById("editorBox").classList.add("hidden");
+document.getElementById("adminPassword").value="";dlg.showModal();
 if(auth.currentUser&&auth.currentUser.uid===ADMIN_UID)showEditor();
 }
-
 async function loginAdmin(){
-const email=document.getElementById("adminEmail").value.trim();
-const password=document.getElementById("adminPassword").value;
+const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;
 if(!email||!password){alert("Admin email aur password bharein.");return;}
-const btn=document.getElementById("loginBtn");
-btn.disabled=true;btn.textContent="Logging in...";
+const btn=document.getElementById("loginBtn");btn.disabled=true;btn.textContent="Logging in...";
 try{
 const result=await auth.signInWithEmailAndPassword(email,password);
-if(result.user.uid!==ADMIN_UID){
-await auth.signOut();
-throw new Error("This account is not the authorized Zafran admin.");
-}
+if(result.user.uid!==ADMIN_UID){await auth.signOut();throw new Error("This account is not the authorized Zafran admin.");}
 await showEditor();
 }catch(err){alert("Login nahi hua: "+err.message);}
 finally{btn.disabled=false;btn.textContent="Login";}
 }
-
 async function showEditor(){
-document.getElementById("loginBox").classList.add("hidden");
-document.getElementById("editorBox").classList.remove("hidden");
-setStatus("Loading saved details...");
+document.getElementById("loginBox").classList.add("hidden");document.getElementById("editorBox").classList.remove("hidden");setStatus("Loading saved details...");
 try{
-const snap=await db.ref("siteData").once("value");
-fillEditor(snap.val()||defaults);
-const menuSnap=await db.ref("menuItems").once("value");
-menuItems=menuSnap.val()||{};
-renderAdminMenu();
-setStatus("Admin login successful.");
+const snap=await db.ref("siteData").once("value");fillEditor(snap.val()||defaults);
+const menuSnap=await db.ref("menuItems").once("value");menuItems=menuSnap.val()||{};renderAdminMenu();setStatus("Admin login successful.");
 }catch(err){setStatus("Could not load: "+err.message,true);}
 }
-
 async function savePage(){
 if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){setStatus("Please login as admin.",true);return;}
-const data={
-name:document.getElementById("editName").value.trim(),
-tag:document.getElementById("editTag").value.trim(),
-review:document.getElementById("editReview").value.trim(),
-insta:document.getElementById("editInsta").value.trim(),
-phone:document.getElementById("editPhone").value.replace(/\D/g,"")
-};
-try{
-setStatus("Saving...");
-await db.ref("siteData").update(data);
-apply(data);
-setStatus("Website details saved online!");
-}catch(err){setStatus("Save failed: "+err.message,true);}
+const data={name:document.getElementById("editName").value.trim(),tag:document.getElementById("editTag").value.trim(),review:document.getElementById("editReview").value.trim(),insta:document.getElementById("editInsta").value.trim(),phone:document.getElementById("editPhone").value.replace(/\D/g,"")};
+try{setStatus("Saving...");await db.ref("siteData").update(data);apply(data);setStatus("Website details saved online!");}
+catch(err){setStatus("Save failed: "+err.message,true);}
 }
-
 function clearItemForm(){
 ["itemId","itemCategory","itemName","itemPrice","itemDescription","itemImage"].forEach(id=>document.getElementById(id).value="");
-document.getElementById("itemAvailable").value="true";
+document.getElementById("itemType").value="na";document.getElementById("itemAvailable").value="true";
 }
-
 async function saveMenuItem(){
 if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){setStatus("Please login as admin.",true);return;}
-const name=document.getElementById("itemName").value.trim();
-const price=Number(document.getElementById("itemPrice").value);
-const priceText=document.getElementById("itemPrice").value;
-if(!name||priceText===""||!Number.isFinite(price)||price<0){
-setStatus("Food name aur valid price bharein.",true);return;
-}
+const name=document.getElementById("itemName").value.trim(),priceText=document.getElementById("itemPrice").value,price=Number(priceText);
+if(!name||priceText===""||!Number.isFinite(price)||price<0){setStatus("Food name aur valid price bharein.",true);return;}
 const id=document.getElementById("itemId").value||db.ref("menuItems").push().key;
-const item={
-category:document.getElementById("itemCategory").value.trim()||"Other",
-name:name,
-price:price,
-description:document.getElementById("itemDescription").value.trim(),
-image:document.getElementById("itemImage").value.trim(),
-available:document.getElementById("itemAvailable").value==="true"
-};
-try{
-setStatus("Saving menu item...");
-await db.ref("menuItems/"+id).set(item);
-menuItems[id]=item;
-clearItemForm();
-renderAdminMenu();
-renderCustomerMenu();
-setStatus("Menu item saved online!");
-}catch(err){setStatus("Menu save failed: "+err.message,true);}
+const item={category:document.getElementById("itemCategory").value.trim()||"Other",name,price,description:document.getElementById("itemDescription").value.trim(),image:document.getElementById("itemImage").value.trim(),type:document.getElementById("itemType").value,available:document.getElementById("itemAvailable").value==="true"};
+try{setStatus("Saving menu item...");await db.ref("menuItems/"+id).set(item);menuItems[id]=item;clearItemForm();renderAdminMenu();renderCustomerMenu();setStatus("Menu item saved online!");}
+catch(err){setStatus("Menu save failed: "+err.message,true);}
 }
-
 function editMenuItem(id){
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 const item=menuItems[id];if(!item)return;
-document.getElementById("itemId").value=id;
-document.getElementById("itemCategory").value=item.category||"Other";
-document.getElementById("itemName").value=item.name||"";
-document.getElementById("itemPrice").value=item.price??"";
-document.getElementById("itemDescription").value=item.description||"";
-document.getElementById("itemImage").value=item.image||"";
+document.getElementById("itemId").value=id;document.getElementById("itemCategory").value=item.category||"Other";
+document.getElementById("itemName").value=item.name||"";document.getElementById("itemPrice").value=item.price??"";
+document.getElementById("itemDescription").value=item.description||"";document.getElementById("itemImage").value=item.image||"";
+document.getElementById("itemType").value=["veg","nonveg"].includes(item.type)?item.type:"na";
 document.getElementById("itemAvailable").value=item.available===false?"false":"true";
 document.getElementById("itemName").focus();
 }
-
 async function deleteMenuItem(id){
 if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 if(!confirm("Is menu item ko delete karna hai?"))return;
-try{
-await db.ref("menuItems/"+id).remove();
-delete menuItems[id];
-renderAdminMenu();renderCustomerMenu();
-setStatus("Menu item deleted online.");
-}catch(err){setStatus("Delete failed: "+err.message,true);}
+try{await db.ref("menuItems/"+id).remove();delete menuItems[id];renderAdminMenu();renderCustomerMenu();setStatus("Menu item deleted online.");}
+catch(err){setStatus("Delete failed: "+err.message,true);}
 }
-
-function safeText(value){
-return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-}
-
-function safeImage(url){
-return /^https?:\/\/\S+$/i.test(String(url||""));
-}
-
+function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function safeImage(url){return /^https?:\/\/\S+$/i.test(String(url||""));}
 function itemMarkup(item,id,admin=false){
 const name=safeText(item.name||"Unnamed item");
-const image=safeImage(item.image)
-?`<img class="foodPhoto" src="${safeText(item.image)}" alt="${name}" loading="lazy" onerror="this.style.display='none'">`
-:`<div class="foodPhotoFallback">🍔</div>`;
-const available=item.available!==false;
-if(admin){
-return `<article class="adminItem">
-${safeImage(item.image)?`<img src="${safeText(item.image)}" alt="">`:"<div class='ico'>🍔</div>"}
-<div class="adminInfo"><b>${name}</b><small>${safeText(item.category||"Other")} · ₹${safeText(item.price)} · ${available?"Available":"Sold Out"}</small></div>
-<button class="btn small" onclick="editMenuItem('${id}')">Edit</button>
-<button class="btn cancel small" onclick="deleteMenuItem('${id}')">Delete</button>
-</article>`;
+const image=safeImage(item.image)?`<img class="foodPhoto" src="${safeText(item.image)}" alt="${name}" loading="lazy" onerror="this.style.display='none'">`:`<div class="foodPhotoFallback">🍔</div>`;
+const available=item.available!==false,type=item.type==="veg"?"🟢 Veg":item.type==="nonveg"?"🔴 Non-Veg":"";
+if(admin)return `<article class="adminItem">${safeImage(item.image)?`<img src="${safeText(item.image)}" alt="">`:"<div class='ico'>🍔</div>"}<div class="adminInfo"><b>${name}</b><small>${safeText(item.category||"Other")} · ₹${safeText(item.price)} · ${type||"Type not set"} · ${available?"Available":"Sold Out"}</small></div><button class="btn small" onclick="editMenuItem('${id}')">Edit</button><button class="btn cancel small" onclick="deleteMenuItem('${id}')">Delete</button></article>`;
+return `<article class="foodCard">${image}<div class="foodInfo"><h3>${name}</h3>${type?`<div class="foodType">${type}</div>`:""}${item.description?`<p>${safeText(item.description)}</p>`:""}<div class="foodPrice">₹${safeText(item.price)}</div><span class="availability ${available?"":"sold"}">${available?"Available":"Sold Out"}</span></div></article>`;
 }
-return `<article class="foodCard">
-${image}
-<div class="foodInfo">
-<h3>${name}</h3>
-${item.description?`<p>${safeText(item.description)}</p>`:""}
-<div class="foodPrice">₹${safeText(item.price)}</div>
-<span class="availability ${available?"":"sold"}">${available?"Available":"Sold Out"}</span>
-</div>
-</article>`;
-}
-
 function renderAdminMenu(){
-const el=document.getElementById("adminMenuList");
-const entries=Object.entries(menuItems||{});
+const el=document.getElementById("adminMenuList"),entries=Object.entries(menuItems||{});
 el.innerHTML=entries.length?entries.map(([id,item])=>itemMarkup(item,id,true)).join(""):'<p class="hint">Abhi menu item nahi hai. Upar se pehla item add karein.</p>';
 }
-
+function setTypeFilter(type){
+activeType=type;document.querySelectorAll("#typeFilters .filterBtn").forEach(btn=>btn.classList.toggle("active",btn.dataset.type===type));renderCustomerMenu();
+}
+function renderCategoryFilters(){
+const categories=["All Items",...new Set(Object.values(menuItems||{}).map(item=>String(item.category||"Other").trim()||"Other"))];
+if(!categories.includes(activeCategory))activeCategory="All Items";
+document.getElementById("categoryFilters").innerHTML=categories.map(category=>`<button class="filterBtn ${activeCategory===category?"active":""}" onclick="setCategoryFilter(decodeURIComponent('${encodeURIComponent(category)}'))">${safeText(category)}</button>`).join("");
+}
+function setCategoryFilter(category){activeCategory=category;renderCustomerMenu();}
 function renderCustomerMenu(){
-const el=document.getElementById("customerMenuList");
-const entries=Object.entries(menuItems||{});
-if(!entries.length){
-el.innerHTML='<div class="menuEmpty">Menu abhi update ho raha hai. Kripya baad mein dekhein.</div>';
-return;
-}
-const groups={};
-entries.forEach(([id,item])=>{
+const el=document.getElementById("customerMenuList"),search=(document.getElementById("menuSearch")?.value||"").trim().toLowerCase();
+const entries=Object.entries(menuItems||{});renderCategoryFilters();
+const filtered=entries.filter(([id,item])=>{
 const category=String(item.category||"Other").trim()||"Other";
-if(!groups[category])groups[category]=[];
-groups[category].push([id,item]);
+const matchesCategory=activeCategory==="All Items"||category===activeCategory;
+const matchesType=activeType==="all"||item.type===activeType;
+const searchable=[item.name,item.description,item.category].join(" ").toLowerCase();
+return matchesCategory&&matchesType&&searchable.includes(search);
 });
-el.innerHTML=Object.entries(groups).map(([category,items])=>
-`<section><h3 class="menuCategory">${safeText(category)}</h3><div class="customerGrid">${items.map(([id,item])=>itemMarkup(item,id,false)).join("")}</div></section>`
-).join("");
+document.getElementById("menuCount").textContent=filtered.length+" item(s) found";
+if(!filtered.length){el.innerHTML='<div class="menuEmpty">No dishes found. Try another search or category.</div>';return;}
+const groups={};filtered.forEach(([id,item])=>{const category=String(item.category||"Other").trim()||"Other";if(!groups[category])groups[category]=[];groups[category].push([id,item]);});
+el.innerHTML=Object.entries(groups).map(([category,items])=>`<section><h3 class="menuCategory">${safeText(category)}</h3><div class="customerGrid">${items.map(([id,item])=>itemMarkup(item,id,false)).join("")}</div></section>`).join("");
 }
-
 async function openCustomerMenu(){
-menuDlg.showModal();
-document.getElementById("customerMenuList").innerHTML='<p class="hint">Loading menu...</p>';
-try{
-const snap=await db.ref("menuItems").once("value");
-menuItems=snap.val()||{};
-renderCustomerMenu();
-}catch(err){
-document.getElementById("customerMenuList").innerHTML='<p class="hint">Menu load nahi hua. Please thodi der baad try karein.</p>';
-}
-}
-
-async function logoutAdmin(){
-await auth.signOut();
-document.getElementById("editorBox").classList.add("hidden");
-document.getElementById("loginBox").classList.remove("hidden");
-document.getElementById("adminPassword").value="";
-setStatus("Logged out.");
-}
-
-db.ref("siteData").on("value",snapshot=>apply(snapshot.val()||defaults),error=>console.error("Website data read error:",error));
-
-db.ref("menuItems").on("value",snapshot=>{
-menuItems=snapshot.val()||{};
-renderCustomerMenu();
-if(auth.currentUser&&auth.currentUser.uid===ADMIN_UID)renderAdminMenu();
-},error=>console.error("Menu read error:",error));
-
-auth.onAuthStateChanged(user=>{
-if(user&&user.uid!==ADMIN_UID)auth.signOut();
-});
-</script>
-</body>
-</html>
+activeCategory="All Items";activeType="all";document.getElementById("menuSearch").value="";
+document.querySelectorAll("#typeFilters .filterBtn").forEach(btn=>btn.classList.toggle("active",btn.dataset.type==="all"));
+menuDlg.showModal();document.getElementById("customerMenuList").innerHTML='<p class="hint">Loading menu...</p>';
+try{const snap=await db.ref("menuItems").once("value");menuItems=snap.val()||{};renderCustomerMenu();}
+catch(err){document.getElementById("customerMenuList").innerHTML='<p class="hint">Menu load nahi hua. Please
