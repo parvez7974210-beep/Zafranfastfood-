@@ -267,4 +267,8 @@ activeCategory="All Items";activeType="all";document.getElementById("menuSearch"
 document.querySelectorAll("#typeFilters .filterBtn").forEach(btn=>btn.classList.toggle("active",btn.dataset.type==="all"));
 menuDlg.showModal();document.getElementById("customerMenuList").innerHTML='<p class="hint">Loading menu...</p>';
 try{const snap=await db.ref("menuItems").once("value");menuItems=snap.val()||{};renderCustomerMenu();}
-catch(err){document.getElementById("customerMenuList").innerHTML='<p class="hint">Menu load nahi hua. Please
+catch(err){document.getElementById("customerMenuList").innerHTML='<p class="hint">Menu load nahi hua. Please refresh karein.</p>';}
+}
+</script>
+</body>
+</html>
